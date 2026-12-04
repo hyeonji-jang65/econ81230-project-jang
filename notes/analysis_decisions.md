@@ -27,7 +27,7 @@ Items marked **[pending]** are not yet implemented in code.
 |---|---|---|
 | 1 | Cohort | Keep only HRS, War Babies, Early Baby Boomers (`hacohort` 3–5) |
 | 2 | t1–t0 gap | Keep gaps > 3 waves (early retirement with deferred DB benefit is common) |
-| 3 | Outcome | Log real **monthly** pension (`r#ipen`, pension only, excl. annuities), mean of t0 and t0+1; CPI-U (FRED CPIAUCSL annual average, `reference/CPIAUCSL.csv`), 2022 dollars; income deflated with CPI of (interview year `r#iwendy` − 1) |
+| 3 | Outcome | Log real **monthly** pension (`r#ipen`, pension only, excl. annuities) at **t0+1** (changed from the mean of t0 and t0+1, see section 5); CPI-U (FRED CPIAUCSL annual average, `reference/CPIAUCSL.csv`), 2022 dollars; income deflated with CPI of (interview year `r#iwendy` − 1) |
 | 4 | RAND-imputed outcome | Keep in main sample |
 | 5 | Outliers | Drop top and bottom 1% of the outcome, separately for DB and DC |
 | 6 | Lump sums / non-annuitized DC | Out of scope (interest is post-retirement cash flow); mention in text only |
@@ -42,7 +42,7 @@ Items marked **[pending]** are not yet implemented in code.
 ## 3. Robustness check candidates
 
 - [ ] Restrict t1–t0 gap to ≤ 3 waves
-- [ ] Outcome from t0+1 only (first-wave income may cover a partial year of receipt)
+- [ ] Outcome = mean of t0 and t0+1 (`ln_pen_avg`; requires positive income at both waves)
 - [ ] Exclude respondents whose outcome is RAND-imputed (flag `r#ifpen` at t0 / t0+1, exported as `ifpen_t0`, `ifpen_t0n`)
 - [ ] Multiple DB plans allowed (DB)
 - [ ] Single DC plan only (DC)
@@ -58,3 +58,6 @@ Items marked **[pending]** are not yet implemented in code.
 - Cognition: `r#cog27` (27-point, mode-adjusted, waves 3–15) instead of `r#cogtot` (waves 3–13 only).
 - `h#atotb` is labelled "Total of all assets" in the codebook.
 
+## 5. Changes made and what did not work
+
+- **Outcome timing (2026-12-04).** The first version averaged `r#ipen` over t0 and t0+1 and required positive income at both waves. `r#peninc` reports receipt at the interview, but `r#ipen` covers the previous calendar year, so at t0 receipt had often started after that year. Of the 227 cases dropped by the positive-income step, 222 (DB 154, DC 68) had zero income at t0 and positive income at t0+1; among the cases kept, the median t0/t0+1 ratio was 0.89 and 38% were below 0.75. The outcome now uses t0+1 only, which raises the sample before trimming from 792 to 946 DB and from 354 to 422 DC.
