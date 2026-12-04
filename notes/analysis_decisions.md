@@ -19,7 +19,7 @@ Items marked **[pending]** are not yet implemented in code.
 - DB: single DB plan on the t1 job; DC: all plans on the t1 job are DC (balances summed)
 - Positive pension income at t0 and t0+1
 - Outcome within the 1st–99th percentile, separately for DB and DC
-- Count before cohort restriction and trimming: 887 DB / 406 DC (rerun for the final count)
+- Final main sample (2026-12-04, outcome at t0+1, after trimming): 926 DB / 412 DC (946 / 422 before trimming); DC with t0 ≥ wave 5: 334
 
 ## 2. Decisions
 
@@ -43,7 +43,7 @@ Items marked **[pending]** are not yet implemented in code.
 
 - [ ] Restrict t1–t0 gap to ≤ 3 waves
 - [ ] Outcome = mean of t0 and t0+1 (`ln_pen_avg`; requires positive income at both waves)
-- [ ] Exclude respondents whose outcome is RAND-imputed (flag `r#ifpen` at t0 / t0+1, exported as `ifpen_t0`, `ifpen_t0n`)
+- [ ] Exclude respondents whose outcome is RAND-imputed (flag `r#ifpen` at the outcome wave t0+1, exported as `ifpen_t0n`; 97 DB / 43 DC had some imputation at t0)
 - [ ] Multiple DB plans allowed (DB)
 - [ ] Single DC plan only (DC)
 - [ ] Exclude the respondent flagged by the new-employer tenure check
