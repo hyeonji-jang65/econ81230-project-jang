@@ -15,6 +15,7 @@ Items marked **[pending]** are not yet implemented in code.
   - interviewed in every wave between t1 and t0
   - observed not working in every wave between t1 and t0
   - tenure on the t1 job positive and at most (age − 14)
+  - no DB plan observed on an earlier employer: walk back from t1 while `r#samemp` = 1 to find the t1-employer spell; a working wave before that spell with a DB or both-type plan (`r#ptyp` 1 or 3) excludes the case (switch `EXCLUDE_PRIOR_DB`)
 - DB: single DB plan on the t1 job; DC: all plans on the t1 job are DC (balances summed)
 - Positive pension income at t0 and t0+1
 - Outcome within the 1st–99th percentile, separately for DB and DC
@@ -36,6 +37,7 @@ Items marked **[pending]** are not yet implemented in code.
 | 10 | Categorical variables | One-hot encoding; merge rare categories; aim for ≤ 4–5 categories |
 | 11 | Weights | Unweighted |
 | 12 | Descriptive tables | Mean with (SD) below, missing-rate column next to the mean; two tables, before and after previous-wave fill |
+| 13 | Earlier employer with a DB plan | Exclude from main sample (bridge-job risk: pension at t0 may come from that employer). Earlier DC plans are recorded (`prior_dc`) but not excluded, since DC accounts are usually rolled over at separation. Jobs before HRS entry: flag only, `r#jlten` − `r#jcten` ≥ 10 years (`flag_bridge`) |
 
 ## 3. Robustness check candidates
 
@@ -46,6 +48,8 @@ Items marked **[pending]** are not yet implemented in code.
 - [ ] Single DC plan only (DC)
 - [ ] Exclude the respondent flagged by the new-employer tenure check
 - [ ] Sample without job-history verification
+- [ ] Keep cases with a DB plan on an earlier employer (`EXCLUDE_PRIOR_DB = False`)
+- [ ] Exclude cases flagged by the longest-job tenure check (`flag_bridge`)
 - [ ] Exclude SSDI / disability recipients (reference code drops them)
 
 ## 4. Variable notes (checked against the RAND codebook)
