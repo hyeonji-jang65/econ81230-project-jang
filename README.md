@@ -24,6 +24,7 @@ code/       analysis notebooks, run in numerical order
 1. `code/01_sample_construction.ipynb` — builds the analysis sample (incl. job-history verification of the pre-claiming job) the outcome and the attrition table
 2. `code/02_features.ipynb` — extracts and preprocesses the common and extended feature sets (CPI-U, 2022 dollars; previous-wave fill)
 3. `code/03_descriptives.ipynb` — descriptive statistics by plan type, before and after the previous-wave fill (CSV and LaTeX)
+4. `code/04_models.ipynb` — nested cross-validation of B0, OLS, LASSO, random forest and gradient boosted trees by plan type and feature set; RMSE, relative gain over OLS and the DB–DC difference with bootstrap intervals
 
 Decisions and robustness candidates are logged in `notes/analysis_decisions.md`.
 

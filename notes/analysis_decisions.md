@@ -38,6 +38,11 @@ Items marked **[pending]** are not yet implemented in code.
 | 11 | Weights | Unweighted |
 | 12 | Descriptive tables | Mean with (SD) below, missing-rate column next to the mean; two tables, before and after previous-wave fill |
 | 13 | Earlier employer with a DB plan | Exclude from main sample (bridge-job risk: pension at t0 may come from that employer). Earlier DC plans are recorded (`prior_dc`) but not excluded, since DC accounts are usually rolled over at separation. Jobs before HRS entry: flag only, `r#jlten` − `r#jcten` ≥ 10 years (`flag_bridge`) |
+| 14 | Claiming age in models | Enters as groups only (`claim_age_grp`: <55, 55–59, 60–61, 62–64, 65+), matching the institutional thresholds and the B0 age dummies; continuous `claim_age` is not a model feature |
+| 15 | Plan-specific features | `ln_dc_balance` and `n_plans` enter the DC models only (DB balance undefined, DB plan count constant at 1) |
+| 16 | B0 specification | DB: `ln_fas`, `ln_tenure`, `claim_age_grp`; DC: `ln_dc_balance`, `claim_age_grp`; OLS |
+| 17 | Tuning | Inner 5-fold CV in every outer fold. LASSO: 30 penalties on a log grid 1e-4 to 1. RF: 300 trees, max features {0.33, sqrt} × min leaf {1, 5, 10}. GB (XGBoost): random search, 25 draws, over learning rate, depth 2–5, trees {200, 500, 1000}, subsample, min child weight, L2 penalty (number of trees searched instead of early stopping) |
+| 18 | Evaluation | Outer 5-fold × 10 repetitions (seeds 0–9); G = (RMSE_OLS − RMSE_model) / RMSE_OLS per repetition; Δ = G_DC − G_DB; 95% intervals from a person-level bootstrap (1,000 draws) of squared errors averaged over repetitions |
 
 ## 3. Robustness check candidates
 
