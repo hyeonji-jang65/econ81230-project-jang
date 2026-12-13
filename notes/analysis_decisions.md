@@ -57,6 +57,7 @@ Items marked **[pending]** are not yet implemented in code.
 - [ ] Keep cases with a DB plan on an earlier employer (`EXCLUDE_PRIOR_DB = False`)
 - [ ] Exclude cases flagged by the longest-job tenure check (`flag_bridge`)
 - [ ] Exclude SSDI / disability recipients (reference code drops them)
+- [ ] RF number of trees: plot out-of-bag error against the number of trees (50, 100, ..., 1000) for DB and DC to show it flattens before 300, supporting the fixed B = 300 (more trees only make RF converge, not overfit; cf. Probst and Boulesteix, 2018, JMLR)
 
 ## 4. Variable notes (checked against the RAND codebook)
 
