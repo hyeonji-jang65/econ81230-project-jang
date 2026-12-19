@@ -48,16 +48,16 @@ Items marked **[pending]** are not yet implemented in code.
 ## 3. Robustness check candidates
 
 - [ ] Restrict t1–t0 gap to ≤ 3 waves
-- [ ] Outcome = mean of t0 and t0+1 (`ln_pen_avg`; requires positive income at both waves)
-- [ ] Exclude respondents whose outcome is RAND-imputed (flag `r#ifpen` at the outcome wave t0+1, exported as `ifpen_t0n`; 97 DB / 43 DC had some imputation at t0)
+- [ ] (coded in 05_robustness) Outcome = mean of t0 and t0+1 (`ln_pen_avg`; requires positive income at both waves)
+- [ ] (coded in 05_robustness) Exclude respondents whose outcome is RAND-imputed (flag `r#ifpen` at the outcome wave t0+1, exported as `ifpen_t0n`; 97 DB / 43 DC had some imputation at t0)
 - [ ] Multiple DB plans allowed (DB)
 - [ ] Single DC plan only (DC)
 - [ ] Exclude the respondent flagged by the new-employer tenure check
 - [ ] Sample without job-history verification
 - [ ] Keep cases with a DB plan on an earlier employer (`EXCLUDE_PRIOR_DB = False`)
-- [ ] Exclude cases flagged by the longest-job tenure check (`flag_bridge`)
+- [ ] (coded in 05_robustness) Exclude cases flagged by the longest-job tenure check (`flag_bridge`)
 - [ ] Exclude SSDI / disability recipients (reference code drops them)
-- [ ] RF number of trees: plot out-of-bag error against the number of trees (50, 100, ..., 1000) for DB and DC to show it flattens before 300, supporting the fixed B = 300 (more trees only make RF converge, not overfit; cf. Probst and Boulesteix, 2018, JMLR)
+- [ ] (coded in 05_robustness) RF number of trees: plot out-of-bag error against the number of trees (50, 100, ..., 1000) for DB and DC to show it flattens before 300, supporting the fixed B = 300 (more trees only make RF converge, not overfit; cf. Probst and Boulesteix, 2018, JMLR)
 
 ## 4. Variable notes (checked against the RAND codebook)
 

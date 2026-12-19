@@ -25,6 +25,7 @@ code/       analysis notebooks, run in numerical order
 2. `code/02_features.ipynb` — extracts and preprocesses the common and extended feature sets (CPI-U, 2022 dollars; previous-wave fill)
 3. `code/03_descriptives.ipynb` — descriptive statistics by plan type, before and after the previous-wave fill (CSV and LaTeX)
 4. `code/04_models.ipynb` — nested cross-validation of B0, OLS, LASSO, random forest and gradient boosted trees by plan type and feature set; RMSE, relative gain over OLS and the DB–DC difference with bootstrap intervals
+5. `code/05_robustness.ipynb` — robustness checks on the common set (outcome averaged over t0 and t0+1, RAND-imputed outcomes dropped, bridge-job flag dropped), DB subsampled to the DC size, and random forest out-of-bag error by number of trees
 
 Decisions and robustness candidates are logged in `notes/analysis_decisions.md`.
 
